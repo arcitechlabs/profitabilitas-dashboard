@@ -6,6 +6,7 @@ import { normalizeSheet } from "./mapping.js";
 import { computeSummary, generateInsights } from "./analysis.js";
 import { createProfitabilityChart, updateProfitabilityChart, METRIC_CONFIG } from "./charts.js";
 import { formatRupiah, formatPercent, formatDateID, MONTHS_ID } from "./utils.js";
+import { exportChartPNG, exportDashboardPDF, exportInsightsText } from "./export.js";
 
 const state = {
   sheets: [], // [{sheetName, records, warnings}]
@@ -262,11 +263,24 @@ function wireTheme() {
   });
 }
 
+function wireExportButtons() {
+  el("export-png").addEventListener("click", () => {
+    if (state.chart) exportChartPNG(state.chart);
+  });
+  el("export-pdf").addEventListener("click", async () => {
+    await exportDashboardPDF(el("dashboard-root"));
+  });
+  el("export-txt").addEventListener("click", () => {
+    exportInsightsText(state.lastInsights);
+  });
+}
+
 function initApp() {
   wireUploadEvents();
   wireModeToggle();
   wireFilters();
   wireTheme();
+  wireExportButtons();
 }
 
 document.addEventListener("DOMContentLoaded", initApp);
