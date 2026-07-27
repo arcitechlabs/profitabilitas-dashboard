@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Preview Chart</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+  <style>body { font-family: sans-serif; } #chart-container { height: 420px; }</style>
+</head>
+<body>
+  <h1>Preview: Grafik Dual-Axis Profitabilitas</h1>
+  <p>Scroll mouse di area chart untuk zoom, drag untuk pan. Klik legend untuk toggle series.</p>
+  <div id="chart-container"><canvas id="profitability-chart"></canvas></div>
+
+  <script type="module">
+    import { createProfitabilityChart } from "../../js/charts.js";
+
+    const records = [
+      { tanggal: new Date(2026, 5, 1), subtotal: 15455440, bpp: 22754421, overhead: 0, gpmPct: -0.47, npmPct: -0.61 },
+      { tanggal: new Date(2026, 5, 2), subtotal: 35569400, bpp: 25399704, overhead: 2163000, gpmPct: 0.23, npmPct: 0.16 },
+      { tanggal: new Date(2026, 5, 4), subtotal: 51930460, bpp: 23173987, overhead: 5150000, gpmPct: 0.45, npmPct: 0.39 },
+      { tanggal: new Date(2026, 5, 13), subtotal: 32092110, bpp: 13060201, overhead: 26500000, gpmPct: -0.23, npmPct: -0.73 },
+    ];
+
+    createProfitabilityChart(
+      document.getElementById("profitability-chart"),
+      records,
+      ["revenue", "bpp", "overhead", "gpm", "npm"]
+    );
+  </script>
+</body>
+</html>
