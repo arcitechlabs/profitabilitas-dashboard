@@ -32,6 +32,18 @@ assert.equal(d.getFullYear(), 2026);
 assert.equal(d.getMonth(), 5);
 assert.equal(d.getDate(), 27);
 
+// excelSerialToDate harus menghasilkan LOCAL midnight yang identik dengan
+// parseIndonesianDate untuk tanggal yang sama, tidak terpengaruh timezone
+// runner (regresi: sebelumnya dibangun sebagai UTC-midnight instant, yang di
+// timezone UTC-negatif seperti America/New_York menghasilkan getDate()===26
+// alih-alih 27). Jalankan `TZ=America/New_York node test/utils.test.mjs`
+// untuk memverifikasi fix ini.
+assert.equal(
+  excelSerialToDate(46200).getTime(),
+  parseIndonesianDate("27/06/2026").getTime()
+);
+assert.equal(excelSerialToDate(46200).getHours(), 0); // harus LOCAL midnight, bukan UTC midnight
+
 // formatRupiah
 assert.equal(formatRupiah(923365941), "Rp 923,4 jt");
 assert.equal(formatRupiah(-9438867), "-Rp 9,4 jt");

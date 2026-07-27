@@ -57,6 +57,9 @@ async function handleFiles(fileList) {
   if (!file) return;
   if (!isSupportedFile(file)) {
     showWarnings([`Format file "${file.name}" tidak didukung. Gunakan .xlsx, .xls, atau .csv.`]);
+    state.sheets = [];
+    state.selectedSheets = new Set();
+    render();
     return;
   }
 
@@ -66,6 +69,9 @@ async function handleFiles(fileList) {
     const rawSheets = extractSheets(workbook);
     if (rawSheets.length === 0) {
       showWarnings(["File tidak berisi data (tidak ada sheet)."]);
+      state.sheets = [];
+      state.selectedSheets = new Set();
+      render();
       return;
     }
 
@@ -90,6 +96,9 @@ async function handleFiles(fileList) {
     render();
   } catch (err) {
     showWarnings([`Gagal membaca file: ${err.message}`]);
+    state.sheets = [];
+    state.selectedSheets = new Set();
+    render();
   } finally {
     setLoading(false);
   }
@@ -278,7 +287,17 @@ function wireExportButtons() {
     if (state.chart) exportChartPNG(state.chart);
   });
   el("export-pdf").addEventListener("click", async () => {
-    await exportDashboardPDF(el("dashboard-root"));
+    const button = el("export-pdf");
+    button.disabled = true;
+    setLoading(true);
+    try {
+      await exportDashboardPDF(el("export-capture-area"));
+    } catch (err) {
+      showWarnings([`Gagal membuat PDF: ${err.message}`]);
+    } finally {
+      setLoading(false);
+      button.disabled = false;
+    }
   });
   el("export-txt").addEventListener("click", () => {
     exportInsightsText(state.lastInsights);

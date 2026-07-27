@@ -40,12 +40,19 @@ export function readWorkbookFromFile(file) {
  */
 export function extractSheets(workbook) {
   return workbook.SheetNames.map((sheetName) => {
-    const sheet = workbook.Sheets[sheetName];
+    const sheet = workbook.Sheets[sheetName] || {};
     const aoa = XLSX.utils.sheet_to_json(sheet, {
       header: 1,
       raw: true,
       defval: "",
-      blankrows: false,
+      // blankrows:true menjaga baris kosong TETAP ADA di array hasil, supaya
+      // indeks baris tetap sinkron dengan `!merges` (yang memakai indeks baris
+      // absolut milik sheet). Dengan blankrows:false, baris kosong dibuang dari
+      // array tapi merge range tetap merujuk indeks lama -> fillMerges() di
+      // mapping.js mengisi cell yang salah (mis. spacer row di bawah judul).
+      // Baris yang benar-benar kosong tetap difilter belakangan di mapping.js
+      // (lihat filter `row.some((c) => !isBlank(c))` setelah fillMerges).
+      blankrows: true,
     });
     const merges = sheet["!merges"] || [];
     return { sheetName, aoa, merges };

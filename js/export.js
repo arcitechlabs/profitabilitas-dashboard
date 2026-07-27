@@ -49,5 +49,8 @@ export function exportInsightsText(insights, filename = "analisis-profitabilitas
   const blob = new Blob([content], { type: "text/plain;charset=utf-8" });
   const url = URL.createObjectURL(blob);
   triggerDownload(url, filename);
-  URL.revokeObjectURL(url);
+  // Defer revoke: a.click() is synchronous in current browsers, but revoking
+  // the object URL synchronously right after is a known-flaky pattern (some
+  // browsers/extensions may still be reading the blob asynchronously).
+  setTimeout(() => URL.revokeObjectURL(url), 0);
 }

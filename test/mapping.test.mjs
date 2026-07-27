@@ -5,7 +5,7 @@ globalThis.XLSX = XLSX;
 
 const { extractSheets } = await import("../js/excel.js");
 const { normalizeSheet } = await import("../js/mapping.js");
-const { buildFlatFixture, buildGroupedFixture, buildEmptyFixture } = await import("./fixtures/build-fixtures.mjs");
+const { buildFlatFixture, buildGroupedFixture, buildGroupedFixtureWithNumericDates, buildGroupedFixtureWithBlankSpacerRow, buildEmptyFixture } = await import("./fixtures/build-fixtures.mjs");
 
 // --- Flat layout ---
 const [flatSheet] = extractSheets(buildFlatFixture());
@@ -47,6 +47,32 @@ assert.equal(day4.npmPct, 0.39);
 // Cross-check total 5 hari pertama terhadap subtotal manual
 const sumSubtotal = groupedResult.records.reduce((acc, r) => acc + r.subtotal, 0);
 assert.equal(sumSubtotal, 15455440 + 35569400 + 32453420 + 51930460 + 44136540);
+
+// --- Grouped layout dengan TANGGAL berupa Excel numeric date serial ---
+// Regresi untuk excelSerialToDate: sebelum fix, tanggal ini bisa meleset satu
+// hari di timezone non-UTC (lihat js/utils.js).
+const [groupedNumericSheet] = extractSheets(buildGroupedFixtureWithNumericDates());
+const groupedNumericResult = normalizeSheet(groupedNumericSheet);
+assert.equal(groupedNumericResult.warnings.length, 0);
+assert.equal(groupedNumericResult.records.length, 2);
+assert.equal(groupedNumericResult.records[0].tanggal.getTime(), new Date(2026, 5, 1).getTime());
+assert.equal(groupedNumericResult.records[0].subtotal, 15455440);
+assert.equal(groupedNumericResult.records[1].tanggal.getTime(), new Date(2026, 5, 2).getTime());
+assert.equal(groupedNumericResult.records[1].subtotal, 35569400);
+
+// --- Grouped layout dengan baris kosong (spacer) sebelum header ---
+// Regresi Important #3: blankrows:false di excel.js akan membuang baris
+// spacer dari AOA sehingga indeks `!merges` (absolut) desinkron dari grid,
+// membuat fillMerges() mengisi cell yang salah dan merusak omzetReguler.
+const [spacerSheet] = extractSheets(buildGroupedFixtureWithBlankSpacerRow());
+const spacerResult = normalizeSheet(spacerSheet);
+assert.equal(spacerResult.warnings.length, 0);
+assert.equal(spacerResult.records.length, 2);
+assert.equal(spacerResult.records[0].tanggal.getTime(), new Date(2026, 5, 1).getTime());
+assert.equal(spacerResult.records[0].omzetUmum, 4325000);
+assert.equal(spacerResult.records[0].omzetReguler, 11130440);
+assert.equal(spacerResult.records[0].subtotal, 15455440);
+assert.equal(spacerResult.records[1].omzetReguler, 32963400);
 
 // --- Empty sheet ---
 const [emptySheet] = extractSheets(buildEmptyFixture());

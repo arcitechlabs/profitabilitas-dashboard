@@ -55,6 +55,12 @@ main#dashboard-root {
   margin: 0 auto;
 }
 
+#export-capture-area {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
 .card {
   background: var(--card-bg);
   border: 1px solid var(--card-border);

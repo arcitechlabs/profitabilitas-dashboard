@@ -69,6 +69,13 @@ function parseDateCell(raw) {
   return parseIndonesianDate(raw);
 }
 
+const FINANCIAL_FIELDS = ["subtotal", "bpp", "overhead", "gpm", "npm"];
+
+/** True jika seluruh field finansial utama record berupa NaN (data numerik gagal di-parse). */
+function isAllNumericInvalid(record) {
+  return FINANCIAL_FIELDS.every((field) => Number.isNaN(record[field]));
+}
+
 /**
  * @param {{sheetName: string, aoa: any[][], merges: Array}} sheetData
  * @returns {{records: object[], warnings: string[]}}
@@ -182,8 +189,18 @@ export function normalizeSheet({ sheetName, aoa, merges }) {
     }
   }
 
+  // Baris yang tanggalnya valid tapi SELURUH field finansial gagal di-parse
+  // (NaN) tetap dipertahankan di `records` (tidak dikecualikan, konsisten
+  // dengan perilaku sebelumnya dan supaya downstream Number.isFinite guard di
+  // analysis.js tetap bisa memfilter dengan aman), tapi diberi peringatan
+  // eksplisit di sini karena sebelumnya baris seperti ini hilang secara diam-diam.
+  const invalidNumberRows = records.filter(isAllNumericInvalid).length;
+
   if (skipped > 0) {
     warnings.push(`Sheet "${sheetName}": ${skipped} baris dilewati karena tanggal tidak valid.`);
+  }
+  if (invalidNumberRows > 0) {
+    warnings.push(`Sheet "${sheetName}": ${invalidNumberRows} baris memiliki data numerik yang tidak valid.`);
   }
   if (records.length === 0) {
     warnings.push(`Sheet "${sheetName}": tidak ada record valid yang bisa diekstrak.`);

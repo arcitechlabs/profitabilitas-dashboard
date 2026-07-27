@@ -58,16 +58,18 @@
       </div>
     </section>
 
-    <section id="summary-cards" class="card-grid" hidden></section>
+    <div id="export-capture-area">
+      <section id="summary-cards" class="card-grid" hidden></section>
 
-    <section id="chart-container" class="card" hidden>
-      <canvas id="profitability-chart"></canvas>
-    </section>
+      <section id="chart-container" class="card" hidden>
+        <canvas id="profitability-chart"></canvas>
+      </section>
 
-    <section id="insights-section" class="card" hidden>
-      <h2>Analisis Otomatis</h2>
-      <ul id="insights-list"></ul>
-    </section>
+      <section id="insights-section" class="card" hidden>
+        <h2>Analisis Otomatis</h2>
+        <ul id="insights-list"></ul>
+      </section>
+    </div>
 
     <section id="export-section" hidden>
       <button id="export-png" type="button">Export PNG</button>
@@ -80,7 +82,6 @@
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
 

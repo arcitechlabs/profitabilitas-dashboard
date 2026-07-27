@@ -57,9 +57,17 @@ export function parseIndonesianDate(raw) {
   return valid ? date : null;
 }
 
-/** Konversi Excel date serial number (basis 1899-12-30) ke Date JS. */
+/**
+ * Konversi Excel date serial number (basis 1899-12-30) ke Date JS LOCAL midnight.
+ * Serial dihitung sebagai instant UTC lalu diproyeksikan ulang ke komponen
+ * tahun/bulan/tanggal LOCAL, supaya konsisten dengan parseIndonesianDate()
+ * yang membangun tanggal via `new Date(year, month-1, day)` (LOCAL midnight).
+ * Tanpa ini, di timezone UTC-negatif hasilnya bisa mundur satu hari, dan di
+ * timezone UTC-positif filter tanggal bisa salah exclude satu hari.
+ */
 export function excelSerialToDate(serial) {
-  return new Date(Math.round((serial - 25569) * 86400 * 1000));
+  const utc = new Date(Math.round((serial - 25569) * 86400 * 1000));
+  return new Date(utc.getUTCFullYear(), utc.getUTCMonth(), utc.getUTCDate());
 }
 
 /** Format Rupiah singkat: 923400000 -> "Rp 923,4 jt". */

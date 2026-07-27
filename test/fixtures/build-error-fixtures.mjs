@@ -27,3 +27,18 @@ export function buildBadDatesFixture() {
   XLSX.utils.book_append_sheet(workbook, sheet, "TANGGAL_RUSAK");
   return workbook;
 }
+
+/** Sheet dengan tanggal valid tapi satu baris seluruh field finansialnya tidak bisa di-parse jadi angka. */
+export function buildBadNumbersFixture() {
+  const aoa = [
+    ["TANGGAL", "REVENUE", "BPP", "OVERHEAD", "GPM", "% GPM", "BIAYA OPERASIONAL", "NPM", "% NPM"],
+    ["01/07/2026", 20000000, 12000000, 1000000, 7000000, "35%", 2000000, 5000000, "25%"],
+    // Baris ini tanggalnya valid tapi semua kolom nominal berisi teks acak -> NaN semua.
+    ["02/07/2026", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A", "N/A"],
+    ["03/07/2026", 22000000, 13000000, 900000, 8100000, "37%", 2100000, 6000000, "27%"],
+  ];
+  const sheet = XLSX.utils.aoa_to_sheet(aoa);
+  const workbook = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(workbook, sheet, "ANGKA_RUSAK");
+  return workbook;
+}
