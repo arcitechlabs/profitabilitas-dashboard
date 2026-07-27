@@ -65,8 +65,11 @@ async function handleFiles(fileList) {
       return { sheetName: raw.sheetName, records, warnings };
     });
 
+    const eligibleSheets = state.sheets.filter((s) => s.records.length > 0);
     state.selectedSheets = new Set(
-      state.sheets.filter((s) => s.records.length > 0).map((s) => s.sheetName)
+      state.mode === "single"
+        ? eligibleSheets.slice(0, 1).map((s) => s.sheetName)
+        : eligibleSheets.map((s) => s.sheetName)
     );
 
     showWarnings(allWarnings);
@@ -211,11 +214,16 @@ function wireModeToggle() {
   const buttons = document.querySelectorAll("#mode-toggle button");
   buttons.forEach((btn) => {
     btn.addEventListener("click", () => {
+      const previousMode = state.mode;
       buttons.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
       state.mode = btn.dataset.mode;
       if (state.mode === "single" && state.selectedSheets.size > 1) {
         state.selectedSheets = new Set([[...state.selectedSheets][0]]);
+      } else if (state.mode === "combined" && previousMode === "single") {
+        state.selectedSheets = new Set(
+          state.sheets.filter((s) => s.records.length > 0).map((s) => s.sheetName)
+        );
       }
       renderSheetPicker();
       render();
