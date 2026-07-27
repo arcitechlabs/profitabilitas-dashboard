@@ -21,6 +21,16 @@
 
 * { box-sizing: border-box; }
 
+/* Ensure the [hidden] attribute always hides an element, even when an
+   author-origin rule later sets `display` on the same selector (e.g.
+   .card-grid { display: grid }). Author-origin CSS always wins over the
+   UA stylesheet's default `[hidden] { display: none }`, regardless of
+   specificity, so without this !important override, el.hidden = true in
+   JS would not actually hide elements like #summary-cards. */
+[hidden] {
+  display: none !important;
+}
+
 body {
   margin: 0;
   font-family: "Segoe UI", system-ui, sans-serif;

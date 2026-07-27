@@ -19,6 +19,16 @@ const state = {
 
 const el = (id) => document.getElementById(id);
 
+// Parse a "YYYY-MM-DD" date-only string (from <input type="date">) as LOCAL
+// midnight, matching how r.tanggal is constructed in js/mapping.js
+// (new Date(year, month-1, day)). Using `new Date(string)` directly would
+// parse as UTC midnight per the ES spec, causing an off-by-one exclusion
+// for timezones ahead of UTC.
+function parseLocalDate(dateStr) {
+  const [y, m, d] = dateStr.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+
 function showSection(id, visible = true) {
   el(id).hidden = !visible;
 }
@@ -137,8 +147,8 @@ function getFilteredRecords() {
   const { month, year, dateStart, dateEnd } = state.filters;
   if (month !== "") records = records.filter((r) => r.tanggal.getMonth() === Number(month));
   if (year !== "") records = records.filter((r) => r.tanggal.getFullYear() === Number(year));
-  if (dateStart) records = records.filter((r) => r.tanggal >= new Date(dateStart));
-  if (dateEnd) records = records.filter((r) => r.tanggal <= new Date(dateEnd));
+  if (dateStart) records = records.filter((r) => r.tanggal >= parseLocalDate(dateStart));
+  if (dateEnd) records = records.filter((r) => r.tanggal <= parseLocalDate(dateEnd));
 
   return records.slice().sort((a, b) => a.tanggal - b.tanggal);
 }
