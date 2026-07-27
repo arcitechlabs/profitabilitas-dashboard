@@ -1,0 +1,98 @@
+:root {
+  --bg: #f4f6fb;
+  --card-bg: rgba(255, 255, 255, 0.7);
+  --card-border: rgba(255, 255, 255, 0.4);
+  --text: #1a1d29;
+  --text-muted: #5b6072;
+  --accent: #4f7cff;
+  --positive: #1fa971;
+  --negative: #e5484d;
+  --shadow: 0 8px 24px rgba(20, 24, 40, 0.08);
+}
+
+[data-theme="dark"] {
+  --bg: #12131a;
+  --card-bg: rgba(28, 30, 42, 0.7);
+  --card-border: rgba(255, 255, 255, 0.08);
+  --text: #eef0f8;
+  --text-muted: #9aa0b4;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+}
+
+main#dashboard-root {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 0 1.5rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  padding: 1.25rem;
+  animation: fade-in 0.4s ease;
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.card-grid .summary-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  backdrop-filter: blur(12px);
+  padding: 1rem;
+  box-shadow: var(--shadow);
+}
+
+.summary-card .value.positive { color: var(--positive); }
+.summary-card .value.negative { color: var(--negative); }
+
+#dropzone {
+  border: 2px dashed var(--accent);
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+}
+
+#dropzone.dragover { background: rgba(79, 124, 255, 0.1); }
+
+.banner { border-radius: 10px; padding: 0.75rem 1rem; position: relative; }
+.banner-warning { background: rgba(229, 72, 77, 0.12); color: var(--negative); }
+
+#chart-container { height: 420px; }
+#chart-container canvas { width: 100% !important; height: 100% !important; }
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 640px) {
+  main#dashboard-root { padding: 0 0.75rem 1.5rem; }
+}

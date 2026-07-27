@@ -1,0 +1,9 @@
+{
+  "name": "profitability-dashboard-devtools",
+  "private": true,
+  "type": "module",
+  "description": "Dev-only scripts. Aplikasi utama (index.html) tidak butuh npm install untuk dijalankan.",
+  "devDependencies": {
+    "xlsx": "^0.18.5"
+  }
+}

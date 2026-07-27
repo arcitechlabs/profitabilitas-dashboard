@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Analisis Profitabilitas</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Dashboard Analisis Profitabilitas</h1>
+    <button id="theme-toggle" type="button" aria-label="Toggle tema gelap/terang">🌙</button>
+  </header>
+
+  <main id="dashboard-root">
+    <section id="upload-section" class="card">
+      <div id="dropzone" tabindex="0">
+        <p>Seret file Excel ke sini, atau</p>
+        <button id="browse-button" type="button">Pilih File</button>
+        <input id="file-input" type="file" accept=".xlsx,.xls,.csv" hidden />
+      </div>
+      <div id="loading-indicator" hidden>Memproses file...</div>
+      <div id="warning-banner" class="banner banner-warning" hidden>
+        <button id="warning-close" type="button" aria-label="Tutup">×</button>
+        <ul id="warning-list"></ul>
+      </div>
+    </section>
+
+    <section id="controls-section" class="card" hidden>
+      <div id="sheet-picker"></div>
+
+      <div id="mode-toggle" role="group" aria-label="Mode visualisasi">
+        <button type="button" data-mode="single" class="active">Per Sheet</button>
+        <button type="button" data-mode="combined">Gabungan</button>
+      </div>
+
+      <div id="filters">
+        <label>Bulan
+          <select id="filter-month"><option value="">Semua</option></select>
+        </label>
+        <label>Tahun
+          <select id="filter-year"><option value="">Semua</option></select>
+        </label>
+        <label>Dari
+          <input type="date" id="filter-date-start" />
+        </label>
+        <label>Sampai
+          <input type="date" id="filter-date-end" />
+        </label>
+        <fieldset id="filter-metrics">
+          <legend>Metric</legend>
+          <label><input type="checkbox" data-metric="revenue" checked /> Revenue</label>
+          <label><input type="checkbox" data-metric="bpp" checked /> BPP</label>
+          <label><input type="checkbox" data-metric="overhead" checked /> Overhead</label>
+          <label><input type="checkbox" data-metric="gpm" checked /> GPM %</label>
+          <label><input type="checkbox" data-metric="npm" checked /> NPM %</label>
+        </fieldset>
+      </div>
+    </section>
+
+    <section id="summary-cards" class="card-grid" hidden></section>
+
+    <section id="chart-container" class="card" hidden>
+      <canvas id="profitability-chart"></canvas>
+    </section>
+
+    <section id="insights-section" class="card" hidden>
+      <h2>Analisis Otomatis</h2>
+      <ul id="insights-list"></ul>
+    </section>
+
+    <section id="export-section" hidden>
+      <button id="export-png" type="button">Export PNG</button>
+      <button id="export-pdf" type="button">Export PDF</button>
+      <button id="export-txt" type="button">Export Analisis</button>
+    </section>
+  </main>
+
+  <!-- CDN libraries (global, dipakai lewat window.*) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom@2.0.1/dist/chartjs-plugin-zoom.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
