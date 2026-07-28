@@ -35,3 +35,4 @@ aplikasinya — cukup server statis di atas.
 
 Lihat `test/README.md` untuk menjalankan test suite Node.js (test logika murni
 di `js/{utils,excel,mapping,analysis}.js`).
+# profitabilitas-dashboard
